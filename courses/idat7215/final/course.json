@@ -1279,7 +1279,7 @@
       "module": "deep",
       "title": "课件例题与真题的反向传播差别",
       "source": "Week-9-1 -Intro to Deep Learning.pdf · PDF pp.15–19；对照2025 Q5(b)",
-      "body": "课件例：x=.5，y=1，隐藏w1=.1、b1=.1，输出wo=.5、bo=.3，学习率.1；隐藏和输出都用sigmoid，损失是BCE。\n\n前向得到z1=.15，a1=0.5374298，zo=0.5687149，p=0.6384666，BCE=−ln(p)≈0.4486859。此损失由给定参数重新计算，若幻灯片圆整数值不同，保留计算过程。\n\n输出层对zo的梯度是p−y；再乘a1得到wo梯度。隐藏层依次乘旧wo、a1(1−a1)，最后对w1还要乘输入x。\n\n对照：2025题输出无激活且损失½MSE，输出层梯度是z2−y；**sigmoid+MSE** 又是第三种组合，其输出梯度为(p−y)p(1−p)。不要看到“神经网络”就固定套一个梯度。\n\n**English:** The slide uses a sigmoid output with binary cross-entropy, for which ∂L/∂zo=p−y. The 2025 paper uses a linear output and half squared error, for which ∂L/∂z2=z2−y. A sigmoid output with half squared error would instead give (p−y)p(1−p). Identify the activation–loss combination before backpropagating.",
+      "body": "课件例：x=.5，y=1，隐藏w1=.1、b1=.1，输出wo=.5、bo=.3，学习率.1；隐藏和输出都用sigmoid，损失是BCE。\n\n前向得到z1=.15，a1=0.5374298，zo=0.5687149，p=0.6384666，BCE=−ln(p)≈0.4486859。课件p.18标作0.405，与该页参数按所列公式计算的结果不一致，不能解释为普通四舍五入；此处保留核算后的数值和过程。\n\n输出层对zo的梯度是p−y；再乘a1得到wo梯度。隐藏层依次乘旧wo、a1(1−a1)，最后对w1还要乘输入x。\n\n对照：2025题输出无激活且损失½MSE，输出层梯度是z2−y；**sigmoid+MSE** 又是第三种组合，其输出梯度为(p−y)p(1−p)。不要看到“神经网络”就固定套一个梯度。\n\n**English:** The slide uses a sigmoid output with binary cross-entropy, for which ∂L/∂zo=p−y. The 2025 paper uses a linear output and half squared error, for which ∂L/∂z2=z2−y. A sigmoid output with half squared error would instead give (p−y)p(1−p). Identify the activation–loss combination before backpropagating.",
       "origin": "往年卷自拟参考解答，非官方评分标准"
     }
   ],
