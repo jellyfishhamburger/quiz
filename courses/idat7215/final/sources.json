@@ -1,0 +1,122 @@
+[
+  {
+    "filename": "About_IDAT7215.pdf",
+    "pages": 15,
+    "sha256": "d798fd5818b0494fa98633348f39b212700c5f15b0d58c4ad9a4776557c59e8b",
+    "type": "ppt"
+  },
+  {
+    "filename": "Midterm_Exam_Guidelines.pdf",
+    "pages": 3,
+    "sha256": "52aea43de1893efcce4708e0f5f0111749f822d128a503dfd2c5829b21c4ebf5",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week 10-1-control.pdf",
+    "pages": 89,
+    "sha256": "bdde93969ecb723c8631db6c0023c62b7bc5e9ec075014a3ef2e0c2aecab6c1a",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week 4-1_ Intro to ML.pdf",
+    "pages": 118,
+    "sha256": "12bcb519c3d5050d550226bf1f1e1236a441007f3b78b4fde730dff9c3a96be7",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week 6-1_Unsupervised Learning.pdf",
+    "pages": 128,
+    "sha256": "644ea0d3d794b62de4836d9e04f332b312e196547d6d706103d423ffcafecc33",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week-9-1 -Intro to Deep Learning.pdf",
+    "pages": 69,
+    "sha256": "f8ecbeff408491e3f0418038cdec35ccbfe035bfb6cff87fd53e6231b72ba445",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week2-1_Numpy.pdf",
+    "pages": 44,
+    "sha256": "54fda8550662711c43c05b7168b5c94552d981ff2025faaaef31b133eb40557b",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week2-2_Matplot.pdf",
+    "pages": 18,
+    "sha256": "cabbcee626417d0b31f28e610028c82981be59256d9ca9de772520a2bebd85e7",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week2-3_SciPy.pdf",
+    "pages": 24,
+    "sha256": "be1ba3c39178a28fcb452fa66c55a406cc2ba433abe1aa494aeb0aa6c14771c8",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week2-4_Pandas.pdf",
+    "pages": 36,
+    "sha256": "0f48f17561a24bacff0015b4284be2e8a40e626531c119a2f0018ab73bff4315",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week_1_1_Introduction_Programming.pdf",
+    "pages": 33,
+    "sha256": "3de3d49c0b6fa54841dd012efe83c048b54eaa78dff9c21637ffaf3388601e52",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week_1_2_Python_Fundamentals.pdf",
+    "pages": 43,
+    "sha256": "1d9a85dbc2a848a7dc78ec7b5dfc015dcf0ab361487be8004797ec17a2a761e2",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week_3_1_Intro to AI.pdf",
+    "pages": 76,
+    "sha256": "f11724309d8415a874c5c42207b686e3c8d212a4d9a21dea287227d78d744dcc",
+    "type": "ppt"
+  },
+  {
+    "filename": "Week_3_2_Expert_System.pdf",
+    "pages": 69,
+    "sha256": "eec255617cb5fc24d870a97c1c0105bc152b29bb0c5dd3730e44ecd34e4deed8",
+    "type": "ppt"
+  },
+  {
+    "filename": "2025-5-15考卷.pdf",
+    "pages": 4,
+    "sha256": "0409c3a2a3e5561d30c6c89a8cd3403a0ea13a775ce00d6304f69303182167a4",
+    "type": "midterm"
+  },
+  {
+    "filename": "IDAT 7215-2022.pdf",
+    "pages": 6,
+    "sha256": "36fa056251fcaf8d6849070fb19fc2d15be83a08a5b651d4d4ccc9a173928852",
+    "type": "midterm"
+  },
+  {
+    "filename": "IDAT 7215-2024.pdf",
+    "pages": 8,
+    "sha256": "91aad1406eb6bbd495ddf0b4c3890eaf3e93240254026045df52282f55745d18",
+    "type": "midterm"
+  },
+  {
+    "filename": "IDAT 7215-MidTerm_Answer.pdf",
+    "pages": 8,
+    "sha256": "5d00f9b640061c834f7fb53c8a313845eb66f3f1aaa8a5be9d3813c0c492b16b",
+    "type": "midterm"
+  },
+  {
+    "filename": "IDAT7215-2022-12考卷.pdf",
+    "pages": 6,
+    "sha256": "580917f0b72c8c17dfd7a7044545c405c1f0fa98d6e0c507f9c8e47859798ade",
+    "type": "midterm"
+  },
+  {
+    "filename": "IDAT7215-2024-5考卷.pdf",
+    "pages": 5,
+    "sha256": "4ec9942a8cb9d8253918887f245b3a545e7e40cf70cd6a660162c2d8303701c6",
+    "type": "midterm"
+  }
+]

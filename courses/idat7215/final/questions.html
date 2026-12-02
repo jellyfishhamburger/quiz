@@ -1,0 +1,382 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDAT7215 题目解答</title><style>body{max-width:900px;margin:30px auto;padding:0 22px;color:#24332f;font:16px/1.85 "Microsoft YaHei",sans-serif}h1,h2,h3{color:#14675b;line-height:1.4}h2{margin-top:2em}small,.source{color:#687670;font-size:13px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #cedcd5;padding:9px;text-align:left}th{background:#edf5f2}img{display:block;max-width:100%;margin:18px auto}code{background:#eef3f5;padding:2px 5px;overflow-wrap:anywhere}article{margin-bottom:36px}@media print{body{font-size:10pt;margin:0}nav{display:none}h1,h2,h3{break-after:avoid}img,tr{break-inside:avoid}p{orphans:3;widows:3}}</style><nav><a href="index.html">← 返回期末学习中心</a></nav><h1>IDAT7215 · 题目与中英双语解答</h1>
+<p class="source">依据本地14份课件/说明文件及三套期末卷整理；知识主干涵盖实际授课PDF，安装截图不逐页翻译。PDF页码按文件顺序计数。</p>
+<p class="source">2025期末各小题均有答法或计算；2024重点计算与主要简答已对照；2022用于补充典型贝叶斯和前向链。不是三套试卷逐字官方答案全集。</p>
+<p class="source">2022/2024/2025期末历史结构均为2小时、5选4、每题25分。今年结构以本次老师正式通知为准；不要沿用旧期中60分钟及Week6范围。</p>
+<p class="source">未获得最后一讲PPT。腾讯会议链接曾取得的自动转写用于定位考核提示，未逐句听校录音；本版知识推导以已取得课件与原卷为依据。</p>
+<p class="source">题目模板和计算步骤为自拟参考解答，不是官方评分细则；对课件简化用语、历史题补充、歧义与扫描识别错误均就地标注。</p>
+<h2>往年卷与计算题逐步解答</h2>
+<article id="P25-1"><h3>2025 Q1：语言比较、列表元组与五段代码</h3><p class="source">2025-5-15考卷.pdf · PDF p.2；PY01、PY04–PY07</p><p><strong>(a) 6分：高低阶语言与翻译。</strong> 高阶用可读抽象表达算法，低阶接近处理器。分别举 C/Python 与汇编/机器码；解释 compiler、interpreter、assembler 的职责。完整中英模板见 Q-PY01。不能把C称为低阶以便硬凑“编译=低阶”。</p>
+<p><strong>(b) 4分：list 与 tuple。</strong> 两者有序、支持索引、可有重复；list可变，tuple元素引用不可直接修改。模板见 Q-PY04。</p>
+<p><strong>(c) 15分：代码输出。</strong> 已查看原题，扫描文本把数字5、8及切片负号误识别的地方已按图片核实。</p>
+<table>
+<thead>
+<tr>
+<th>小题</th>
+<th>输出</th>
+<th>推理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i</td>
+<td><code>30</code></td>
+<td>tuple索引2是第3项</td>
+</tr>
+<tr>
+<td>ii</td>
+<td><code>[0 2 4 6 8 10 12 14 16 18]</code></td>
+<td>arange(10)含0至9，数组逐项乘2</td>
+</tr>
+<tr>
+<td>iii</td>
+<td><code>[1 5]</code></td>
+<td>取矩阵(0,1)、(1,2)，不是子矩阵</td>
+</tr>
+<tr>
+<td>iv</td>
+<td><code>[25 20 18]</code></td>
+<td>axis=1每行求和，第一行5+6+8+6</td>
+</tr>
+<tr>
+<td>v</td>
+<td><code>[1, 6]</code></td>
+<td>降序[9,8,7,6,3,1]后取索引5、3</td>
+</tr>
+</tbody>
+</table>
+<p>数组输出通常没有逗号，Python列表输出有逗号；解释时关键是值、次序、形状正确。</p>
+</article>
+<article id="P25-2"><h3>2025 Q2：确定/随机、极零点、PID、状态空间</h3><p class="source">2025-5-15考卷.pdf · PDF p.3；CT02、CT03、CT07–CT09</p><p><strong>(a) 5分：确定与随机系统。</strong> 写同一输入和初始状态下是否产生相同轨迹；配图为重复轨迹重合与随机波动。中英模板 Q-CT02；插图见知识详解的确定/随机示意。</p>
+<p><strong>(b) 6分：极零点。</strong> 原图为 G(s)=(s+8)(s+14)/[s(s+4)(s+10)]。零点为−8、−14（画○），极点为0、−4、−10（画×），都在实轴。<strong>不能把−8抄成−5</strong>。</p>
+<p>按课件极点图分类，有一个原点简单极点且其余在左半平面，称 <strong>marginally stable 临界稳定</strong>。需区分：不是渐近稳定，也不满足BIBO稳定。英文可写：The poles are 0, −4 and −10 and the zeros are −8 and −14. Following the slide’s pole-location terminology, the simple pole at the origin gives marginal stability; the system is not asymptotically or BIBO stable.</p>
+<p><strong>(c) 4分：PID与设计。</strong> 写比例、积分、微分及公式，按“观察开环→P改善上升时间→D减超调→I除稳态误差→协调调参”回答；不必三项用齐。中英模板 Q-CT07。</p>
+<p><strong>(d) 10分：原图 m x″+B x′+kx=F(t)，输出位移x(t)。</strong> 将图中物理阻尼B暂记b，避免和输入矩阵混淆。</p>
+<ol>
+<li>定义状态 z1=x，z2=x′，输入u=F，输出y=x。</li>
+<li>z1′=z2；z2′=−(k/m)z1−(b/m)z2+(1/m)u。</li>
+<li>A=[[0,1],[-k/m,-b/m]]，Bmat=[[0],[1/m]]，C=[1,0]，D=0。</li>
+</ol>
+<p><strong>English model answer:</strong> Choose z1=x and z2=dx/dt. Dividing the force-balance equation by m gives z2′=−(k/m)z1−(B/m)z2+F/m, with z1′=z2. Hence z′=Az+BmatF, y=Cz, where A=[[0,1],[-k/m,-B/m]], Bmat=[0,1/m]ᵀ, C=[1,0] and D=0. State explicitly that the output is displacement.</p>
+</article>
+<article id="P25-3"><h3>2025 Q3：三种学习、灯泡贝叶斯与层次聚类</h3><p class="source">2025-5-15考卷.pdf · PDF p.3；ML01、ML06、CL03</p><p><strong>(a) 9分：三种学习各写“输入反馈、学习目标、例子”。</strong> 监督：带标签→预测类别/数值→缺陷分类；无监督：无目标标签→找结构→顾客聚类；强化：行动获得奖励→最大化累计回报→机器人导航。中英模板 Q-ML01。</p>
+<p><strong>(b) 12分：灯泡缺陷率2%，题中测试正确95%。</strong> 原文没有分别明确敏感度与特异度，不能把某个补充假设伪装成原题已给。</p>
+<p>按常见命题意图，<strong>先注明假设 P(+|D)=.95、P(−|非D)=.95</strong>，则假阳性率=.05。</p>
+<p>P(D且+)=.02×.95=.019；P(非D且+)=.98×.05=.049。</p>
+<p>P(D|+)=.019/(.019+.049)=.2794118≈<strong>27.94%</strong>。</p>
+<p><strong>English model answer:</strong> Assuming the stated 95% correctness means both sensitivity and specificity are 95%, let D denote a defective bulb. Bayes’ theorem gives P(D|+)=(0.95×0.02)/[(0.95×0.02)+(0.05×0.98)]=0.2794, approximately 27.94%. If only an overall accuracy is provided, the posterior cannot be uniquely determined without further test characteristics.</p>
+<p>字面上若“positive时correct的概率95%”已指阳性预测值，答案就直接是95%；因此复习时理解为何需要澄清，而不是无条件背27.94%。试场按老师明示的参数定义作答，若未明示就写出自己的假设和计算。</p>
+<p><strong>(c) 4分：层次聚类。</strong> 定义反复合并形成树状图；优点展示层次、可事后选K；缺点计算/内存成本、对距离敏感、合并难撤回。中英模板 Q-CL03。</p>
+</article>
+<article id="P25-4"><h3>2025 Q4：A*、BFS/DFS、专家系统与分类聚类</h3><p class="source">2025-5-15考卷.pdf · PDF p.4；AI03、AI04、ES03、ML01</p><p><strong>(a) 6分：A* 与 UCS。</strong> UCS用g，A*用g+h；解释h估计剩余代价、h=0退化UCS，以及最优性条件。模板 Q-AI04。</p>
+<p><strong>(b) 8分：从S开始，按图中从左到右遍历。</strong> 原图有多个同名D、G，下面用位置消歧，不是修改原题。</p>
+<p>树结构：S的孩子为A、G右；A的孩子为B、C；B→D左→G左下；C的孩子为D中、G中右；D中→G中下。</p>
+<p><strong>完整BFS层序</strong>：S → A → G右 → B → C → D左 → D中 → G中右 → G左下 → G中下。</p>
+<p><strong>完整DFS先序</strong>：S → A → B → D左 → G左下 → C → D中 → G中下 → G中右 → G右。</p>
+<p>若任务明确是“搜索到第一个目标G就停”，BFS为 S→A→G右，DFS为 S→A→B→D左→G左下。原题使用traverse，应优先给完整遍历，并注明左右顺序和同名节点是不同位置。</p>
+<p><strong>English explanation:</strong> BFS expands nodes level by level using a queue. DFS follows the left branch to its deepest node before backtracking. Repeated labels in this tree represent distinct node occurrences. The stopping rule must be stated: full traversal differs from stopping at the first goal.</p>
+<p><strong>(c) 5分：浅层与深层专家系统。</strong> 表层经验规则 vs 因果/结构模型；深层结合规则与模型推理，不是深度神经网络。模板 Q-ES03。</p>
+<p><strong>(d) 6分：分类与聚类。</strong> 分类用标签学习既定类别，如logistic regression、decision tree、naive Bayes、KNN；聚类无目标标签并发现分组，如K-means、hierarchical clustering。</p>
+<p><strong>English model answer:</strong> Classification is supervised learning that predicts predefined class labels from labelled training data, for example logistic regression, decision trees or naive Bayes. Clustering is unsupervised learning that groups observations by similarity without target labels, for example K-means or hierarchical clustering. Cluster numbers do not automatically identify real class names.</p>
+<img alt="题目示意图" src="figures/search-tree.png">
+</article>
+<article id="P25-5"><h3>2025 Q5：FCN/CNN比较与一次反向传播（18分）</h3><p class="source">2025-5-15考卷.pdf · PDF p.4；DL03、DL06</p><p><strong>(a) 7分：全连接与卷积。</strong> 说明全连接、局部感受野、权重共享、空间结构和参数量；画密集连线与共享核滑动图。FCN在本卷是Fully Connected Network。中英模板 Q-DL06。</p>
+<p><strong>(b) 18分：先完整抄出题设。</strong> x=0.5，目标y=0.8，w1=0.4，b1=0.2，w2=0.6，b2=0.1，学习率η=0.1。隐藏层sigmoid，<strong>输出层线性</strong>，L=½(y−z2)²。</p>
+<p><strong>第一步：前向。</strong> z1=w1x+b1=0.4；a1=σ(0.4)=0.59868766；z2=w2a1+b2=0.45921260；L=0.05806803。</p>
+<p><strong>第二步：输出层梯度。</strong> δ2=∂L/∂z2=z2−y=-0.34078740。</p>
+<p>∂L/∂w2=δ2×a1=-0.20402521；∂L/∂b2=δ2=-0.34078740。</p>
+<p><strong>第三步：隐藏层梯度。</strong> σ′(z1)=a1(1−a1)=0.24026075。</p>
+<p>δ1=δ2×w2×a1(1−a1)=-0.04912670。</p>
+<p>∂L/∂w1=δ1×x=-0.02456335；∂L/∂b1=δ1=-0.04912670。</p>
+<p><strong>第四步：统一用旧参数更新。</strong> w1new=0.40245634；b1new=0.20491267；w2new=0.62040252；b2new=0.13407874。</p>
+<p>全部使用 θnew=θold−0.1×梯度。梯度为负时参数增大，不要把符号误写成再减去绝对值。更新后同样本损失约0.04309436，小于更新前。</p>
+<p><strong>English model answer:</strong> Forward propagation gives z1=0.4, a1=0.598688 and z2=0.459213. Since the output is linear and L=½(z2−y)², δ2=z2−y=-0.340787. Thus the output gradients are δ2a1 and δ2. Backpropagating gives δ1=δ2w2a1(1−a1)=-0.049127, and the hidden gradients are δ1x and δ1. Updating all parameters using their old values gives w1=0.402456, b1=0.204913, w2=0.620403, b2=0.134079.</p>
+<p>本解答的四个梯度已用中心有限差分核验。不能把课件“sigmoid输出+BCE”的例题数值直接抄到此题。</p>
+<img alt="题目示意图" src="figures/backprop.png">
+</article>
+<article id="P24-2"><h3>2024 Q2：三阶方程的状态空间、传递函数与积分控制</h3><p class="source">IDAT7215-2024-5考卷.pdf · PDF p.3；CT05–CT09</p><p>原图：<strong>2y‴+4y″+6y′+8y=10u(t)</strong>。先除以2，再定义状态，不能漏掉最高阶系数。</p>
+<p><strong>(a) 8分：</strong> x1=y，x2=y′，x3=y″；x1′=x2，x2′=x3，x3′=−4x1−3x2−2x3+5u。</p>
+<p>A=[[0,1,0],[0,0,1],[-4,-3,-2]]；B=[0,0,5]ᵀ；C=[1,0,0]；D=0。</p>
+<p><strong>English:</strong> Let x1=y, x2=y′ and x3=y″. After dividing the original equation by 2, the last state equation is x3′=−4x1−3x2−2x3+5u. The other equations are x1′=x2 and x2′=x3, with output y=x1. These yield the matrices stated above.</p>
+<p><strong>(b) 7分：</strong> 零初始条件下，(2s³+4s²+6s+8)Y=10U。因此 G(s)=10/(2s³+4s²+6s+8)=5/(s³+2s²+3s+4)。</p>
+<p><strong>(c) 6分：</strong> 阶跃输入是有界输入，发散阶跃输出足以证明非BIBO稳定；但一个有界阶跃响应不足以证明对全部有界输入稳定。极点看系统模态，零点会改变响应形状，不能通过零点位置直接代替极点判稳定。该例极点约 −1.650629、−0.174685±1.546869i，实部都负。</p>
+<p><strong>English:</strong> A divergent step response proves failure of BIBO stability, but a bounded response to one step alone does not establish stability for every bounded input. Pole locations describe system modes; zeros affect the input–output response but do not replace the pole test. Here all poles have negative real parts.</p>
+<p><strong>(d) 4分：</strong> PID公式见CT07。增大Ki强化累积误差修正，通常有助于减少或消除对应稳态偏差；但可能增大超调和振荡、延长调节时间，过大还会失稳。不能只写“Ki越大越好”。</p>
+<p><strong>English:</strong> Increasing integral gain strengthens the response to accumulated error and can remove steady-state offset under suitable stable conditions. Excessive integral action may increase overshoot and oscillation, slow settling and destabilize the loop. The gains must be tuned together.</p>
+</article>
+<article id="P24-3"><h3>2024 Q3(b)：Greedy 与 A* 的原图路线</h3><p class="source">IDAT7215-2024-5考卷.pdf · PDF p.3；AI04</p><p>原图中边上的数是实际费用，节点旁的数是h；目标J取h=0。从A到J按未访问候选节点选择。</p>
+<p><strong>Greedy：</strong> A后比较B(h8)、F(h6)，选F；F后G(h5)、H(h3)，选H；H后I(h1)，选I；再选J(h0)。路径 <strong>A→F→H→I→J</strong>，真实总代价 <strong>3+7+2+3=15</strong>。不能把h小当成边短。</p>
+<p><strong>A*：</strong> 从A生成B(g6,h8,f14)、F(g3,h6,f9)，取F；生成G(g4,h5,f9)、H(g10,h3,f13)，取G；生成I(g7,h1,f8)，取I；生成J(g10,h0,f10)，另有H可改进为g9/f12、E为g12/f15。下一步取J停止。</p>
+<p>最短路径为 <strong>A→F→G→I→J</strong>，总代价 <strong>3+1+3+3=10</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>A*取出的节点</th>
+<th>g</th>
+<th>h</th>
+<th>f</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>F</td>
+<td>3</td>
+<td>6</td>
+<td>9</td>
+</tr>
+<tr>
+<td>G</td>
+<td>4</td>
+<td>5</td>
+<td>9</td>
+</tr>
+<tr>
+<td>I</td>
+<td>7</td>
+<td>1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>J</td>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>English:</strong> Greedy search ranks candidates only by h and follows A–F–H–I–J at cost 15. A* ranks the frontier by g+h and follows A–F–G–I–J at cost 10. The heuristic estimates remaining cost and must not be added to the final actual path cost. A better route to an already generated state should update its g and parent.</p>
+</article>
+<article id="P24-4"><h3>2024 Q4：交叉验证、朴素贝叶斯、疾病检测、IoT</h3><p class="source">IDAT7215-2024-5考卷.pdf · PDF p.4；ML02、ML06、ML07、EX01</p><p><strong>(a) 4分：</strong> K折交叉验证每轮留一折验证、其余训练，做K次并汇总；调参不碰最终测试集。模板 Q-ML02。</p>
+<p><strong>(b) 6分：</strong> 写条件独立假设与先验×条件似然乘积，再比较Gaussian连续值、Multinomial计数、Bernoulli二元。模板 Q-ML07。</p>
+<p><strong>(c) 10分：</strong> 此题明确给出敏感度和特异度均95%，患病率1%，没有2025题的参数歧义。</p>
+<p>P(D|+)=.95×.01/[.95×.01+.05×.99]=.0095/.059≈<strong>16.10%</strong>。</p>
+<p><strong>English:</strong> Let D be disease. Sensitivity is P(+|D)=0.95 and the false-positive rate is P(+|not D)=0.05. Then P(D|+)=(0.95×0.01)/[(0.95×0.01)+(0.05×0.99)]=0.1610, approximately 16.10%. The low prevalence makes false positives substantial relative to true positives.</p>
+<p><strong>(d) 5分：</strong> IoT定义及perception/network/application三层职责和例子，见Q-EX01。其详细本学期课件未找到，标为历史补充。</p>
+</article>
+<article id="P24-5"><h3>2024 Q5：K-means两轮、两种连接与混淆矩阵</h3><p class="source">IDAT7215-2024-5考卷.pdf · PDF p.5；CL02、CL03、ML04</p><p><strong>(a) 10分：</strong> 点A1=(1,1)、A2=(1.5,2)、A3=(3,4)、A4=(5,7)、A5=(3.5,5)、A6=(4.5,5)、A7=(3.5,4.5)；初始中心A1、A4。</p>
+<p><strong>并列约定：</strong> 第一轮A3到两中心的平方距离都为13，本解将并列点分给编号较小的簇。若采用另一明确约定，中间结果会不同，不应把某个未说明的中间答案当唯一标准。</p>
+<table>
+<thead>
+<tr>
+<th>完成轮次</th>
+<th>C1成员</th>
+<th>C1新中心</th>
+<th>C2成员</th>
+<th>C2新中心</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A1,A2,A3</td>
+<td>(1.833333,2.333333)</td>
+<td>A4,A5,A6,A7</td>
+<td>(4.125,5.375)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A1,A2</td>
+<td>(1.25,1.5)</td>
+<td>A3,A4,A5,A6,A7</td>
+<td>(3.9,5.1)</td>
+</tr>
+</tbody>
+</table>
+<p>例如第二轮A3到第一簇中心的平方距离≈4.1389，到第二簇≈3.1563，因此转到C2。每轮先全部分配，再求均值。</p>
+<p><strong>English:</strong> Assign all points using the current centroids, then recompute the centroids as coordinate means. A3 is initially tied, so state a tie-breaking rule. With ties assigned to the first cluster, iteration 1 gives C1={A1,A2,A3}, μ1=(1.833333,2.333333), C2={A4,A5,A6,A7}, μ2=(4.125,5.375). Iteration 2 gives C1={A1,A2}, μ1=(1.25,1.5), C2={A3,A4,A5,A6,A7}, μ2=(3.9,5.1).</p>
+<p><strong>(b) 10分：原距离表</strong> AB1、AC2、AD2、AE3、BC2、BD5、BE4、CD3、CE6、DE6。</p>
+<p><strong>Single-link：</strong> AB在1合并；AB与C在2合并；ABC与D在2合并；ABCD与E在3合并。由于2并列，C、D的合并先后可交换，需注明规则；树状图合并高度为1、2、2、3。</p>
+<p><strong>Complete-link：</strong> AB在1合并；AB与C的距离max(2,2)=2，合并ABC；ABC到D为max(2,5,3)=5，到E为max(3,4,6)=6，因此ABC与D在5合并，最后E在6合并。高度为1、2、5、6。</p>
+<p><strong>English:</strong> Single linkage updates a merged cluster’s distances using minima, giving merge heights 1, 2, 2 and 3 under the stated tie rule. Complete linkage uses maxima, giving 1, 2, 5 and 6. A dendrogram must label the vertical merge heights, not merely draw group membership.</p>
+<p><strong>(c) 5分：</strong> 画清真实/预测轴，写Accuracy=(TP+TN)/N，Precision=TP/(TP+FP)，Recall=TP/(TP+FN)，F1=2TP/(2TP+FP+FN)，并各解释分母含义。中英模板Q-ML04。</p>
+<img alt="题目示意图" src="figures/dendrogram.png">
+</article>
+<article id="P22-B"><h3>2022 Q3(b)：另一组贝叶斯参数</h3><p class="source">IDAT7215-2022-12考卷.pdf · PDF p.4；ML06</p><p>已知基因缺陷率2%，有缺陷者阳性80%，无缺陷者也有10%阳性。这里给的是假阳性率10%，不是特异度10%。</p>
+<p>P(D|+)=.8×.02/[.8×.02+.1×.98]=.016/.114≈<strong>14.04%</strong>。</p>
+<p><strong>English:</strong> The prior is P(D)=0.02, sensitivity is P(+|D)=0.80, and false-positive rate is P(+|not D)=0.10. Bayes’ theorem gives P(D|+)=0.016/(0.016+0.098)=0.14035, about 14.04%. Do not substitute 0.9 for the stated false-positive probability.</p>
+</article>
+<article id="P22-F"><h3>2022 Q4(a)：前向链推理路径</h3><p class="source">IDAT7215-2022-12考卷.pdf · PDF p.5；ES02</p><p>已知A、B、C、E为真。规则：R1为X且B且E→Y；R2为C且D→Z；R3为A→X；R4为Y且C→W。</p>
+<p>步骤：先由R3得X，再由R1得Y，再由R4得W。R2缺D，不能推出Z。最终可新增X、Y、W，若问最终目标则为W。</p>
+<p><strong>English:</strong> Starting from A, B, C and E, fire R3 to derive X. R1 then derives Y from X, B and E. R4 derives W from Y and C. R2 cannot fire because D has not been established. The derived facts are X, Y and W, with W as the final goal along this chain.</p>
+</article>
+<article id="NEW-A"><h3>课件补充计算：Apriori、方向与提升度</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.100–127；自编练习</p><p>六笔交易：T1={A,B,C}，T2={A,B}，T3={A,C}，T4={B,C}，T5={A,B,C}，T6={A}。最小支持计数3、最小置信度70%。</p>
+<p>L1：A5、B4、C4，全部频繁。候选二项计数AB3、AC3、BC3，L2全部保留。ABC计数2，不频繁，停止扩展。</p>
+<p>AB支持度3/6=50%。A→B置信度3/5=60%，不达标；B→A=3/4=75%，达标。其余强规则为C→A、B→C、C→B，均75%；A→C为60%，不达标。</p>
+<p>B→A提升度=(3/4)/(5/6)=0.9，说明高置信度仍可能低于独立基准。强规则在本题只按支持与置信阈值筛选，不因为lift&lt;1就擅自删除。</p>
+<p><strong>English:</strong> Frequent singletons are A(5), B(4) and C(4). All pairs have support count 3, while ABC has count 2 and is pruned. At 70% confidence, B→A, C→A, B→C and C→B qualify, each at 75%. For B→A, lift=0.75/(5/6)=0.9. Confidence and lift answer different questions.</p>
+</article>
+<article id="NEW-C"><h3>课件补充计算：非零初始条件与Euler</h3><p class="source">Week 10-1-control.pdf · PDF pp.30–38；自编练习</p><p><strong>Laplace练习：</strong> y″−y=e^(2t)，y(0)=0、y′(0)=1。</p>
+<p>(s²Y−1)−Y=1/(s−2)，因此 Y=[1+1/(s−2)]/(s²−1)=1/[(s−2)(s+1)]。</p>
+<p>部分分式 Y=(1/3)/(s−2)−(1/3)/(s+1)，反变换 y=(e^(2t)−e^(−t))/3。代回得初值0、1且满足原方程。</p>
+<p><strong>Euler练习：</strong> y′=−2y+u，y0=0，u=1，h=0.1。y[k+1]=0.8y[k]+0.1。前3步为0.1、0.18、0.244。状态更新不是每次都重新用y0。</p>
+<p><strong>English:</strong> Keep the initial-condition term when transforming y″: L[y″]=s²Y−sy(0)−y′(0). This gives Y=1/[(s−2)(s+1)] and y=(e^(2t)−e^(−t))/3. In the Euler example, each new value becomes the input state for the next update.</p>
+</article>
+<article id="NEW-D"><h3>课件例题与真题的反向传播差别</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.15–19；对照2025 Q5(b)</p><p>课件例：x=.5，y=1，隐藏w1=.1、b1=.1，输出wo=.5、bo=.3，学习率.1；隐藏和输出都用sigmoid，损失是BCE。</p>
+<p>前向得到z1=.15，a1=0.5374298，zo=0.5687149，p=0.6384666，BCE=−ln(p)≈0.4486859。此损失由给定参数重新计算，若幻灯片圆整数值不同，保留计算过程。</p>
+<p>输出层对zo的梯度是p−y；再乘a1得到wo梯度。隐藏层依次乘旧wo、a1(1−a1)，最后对w1还要乘输入x。</p>
+<p>对照：2025题输出无激活且损失½MSE，输出层梯度是z2−y；<strong>sigmoid+MSE</strong> 又是第三种组合，其输出梯度为(p−y)p(1−p)。不要看到“神经网络”就固定套一个梯度。</p>
+<p><strong>English:</strong> The slide uses a sigmoid output with binary cross-entropy, for which ∂L/∂zo=p−y. The 2025 paper uses a linear output and half squared error, for which ∂L/∂z2=z2−y. A sigmoid output with half squared error would instead give (p−y)p(1−p). Identify the activation–loss combination before backpropagating.</p>
+</article>
+<h2>Python 编程与科学计算</h2>
+<article id="Q-PY01"><h3>Q-PY01 Compare high-level and low-level languages and explain compilation. 比较高阶、低阶语言及编译。</h3><p class="source">Week_1_1_Introduction_Programming.pdf · PDF pp.5–12；2025 Q1(a)</p>
+<h4>中文参考答案</h4><p>高阶语言用较易读的语法表达算法，通常需要编译器或解释器等执行工具，例如 C 和 Python。低阶语言更接近机器指令并依赖处理器体系结构，例如汇编和机器码。编译器把源代码翻译为目标代码；汇编器将汇编代码翻译为机器码。语言层级与是否采用解释执行是两个不同维度。</p><h4>English model answer</h4><p>High-level languages express algorithms using readable abstractions, for example C and Python. Low-level languages are closer to processor instructions and are more hardware dependent, for example assembly and machine code. A compiler translates source code into target code, while an assembler translates assembly into machine code. Language abstraction level and execution strategy are separate distinctions.</p><p class="source">答题覆盖点：语言层级；各举例子；compiler / interpreter / assembler；不把高阶与解释执行画等号</p>
+</article>
+<article id="Q-PY02"><h3>Q-PY02 Distinguish syntax, run-time and logical errors, with examples. 区分三类错误。</h3><p class="source">Week_1_1_Introduction_Programming.pdf · PDF p.12；2024 Q1(a)</p>
+<h4>中文参考答案</h4><p>语法错误违反语言语法，如 if 后缺冒号；运行时错误发生在执行期间，如除以零；逻辑错误允许程序运行但产生错误结果，如平均值使用错误分母。分别检查语法、异常信息和算法意图。</p><h4>English model answer</h4><p>A syntax error violates the language grammar, such as a missing colon after an if statement. A run-time error occurs during execution, such as division by zero. A logical error allows execution but produces an incorrect result, such as using the wrong denominator for an average.</p><p class="source">答题覆盖点：定义各1点；各给一个例子；逻辑错误不一定抛异常</p>
+</article>
+<article id="Q-PY03"><h3>Q-PY03 Explain break, continue and return. 区分三种流程控制。</h3><p class="source">Week_1_2_Python_Fundamentals.pdf · PDF pp.10–15,27–40</p>
+<h4>中文参考答案</h4><p>break 退出最近一层循环；continue 只跳过本次循环剩余语句并进入下一轮；return 退出函数并可将值交还调用者。它们的作用范围不同。</p><h4>English model answer</h4><p>break terminates the innermost loop. continue skips the remaining statements in the current iteration and proceeds to the next iteration. return exits the function and optionally sends a value back to its caller.</p><p class="source">答题覆盖点：循环结束；跳过本轮；退出整个函数</p>
+</article>
+<article id="Q-PY04"><h3>Q-PY04 Compare list, tuple and set. 比较列表、元组、集合。</h3><p class="source">Week_1_2_Python_Fundamentals.pdf · PDF pp.16–26；2024 Q1(b)、2025 Q1(b)</p>
+<h4>中文参考答案</h4><p>列表和元组都是有序序列，可按索引访问且允许重复；列表可变，元组不能直接增删或替换元素。集合存放唯一元素，没有位置索引，适合去重和成员测试。有序不代表按大小排序。</p><h4>English model answer</h4><p>Lists and tuples are ordered sequences supporting indexing and duplicate values. Lists are mutable, whereas tuple entries cannot be directly added, removed or replaced. Sets contain unique elements and do not support positional indexing, making them useful for deduplication and membership testing.</p><p class="source">答题覆盖点：有序性；可变性；是否重复；访问方式</p>
+</article>
+<article id="Q-PY05"><h3>Q-PY05 How do you solve a sorting-and-slicing output question? 如何做排序加切片输出题？</h3><p class="source">Week_1_2_Python_Fundamentals.pdf · PDF pp.17–20；三套期末代码题</p>
+<h4>中文参考答案</h4><p>先按代码执行排序，写出当前完整列表；在每项下面标0开始的索引；从切片起点按步长依次取索引，到终点之前停止。负步长表示向左走。sort 原地修改并返回 None，sorted 返回新列表。</p><h4>English model answer</h4><p>First apply the sorting operation and write the updated list. Label its indices from zero. Starting at the slice start, move by the specified step and exclude the stop index. A negative step moves backwards. sort modifies a list in place and returns None, whereas sorted returns a new list.</p><p class="source">答题覆盖点：执行顺序；起点包含终点排除；步长方向；sort 返回值</p>
+</article>
+<article id="Q-PY06"><h3>Q-PY06 Explain ndim, shape, size and vectorization. 解释数组属性与向量化。</h3><p class="source">Week2-1_Numpy.pdf · PDF pp.3–18,26–29</p>
+<h4>中文参考答案</h4><p>ndim 是维度数，shape 是各维长度，size 是元素总数。例如3×4矩阵的三者分别是2、(3,4)、12。向量化用数组级运算处理多个元素，减少 Python 层逐元素循环的开销；例如 a*2 将数组每项乘2。</p><h4>English model answer</h4><p>ndim is the number of dimensions, shape lists their lengths, and size is the total number of elements. For a 3-by-4 array they are 2, (3,4), and 12. Vectorization applies array-level operations to many elements, reducing Python-level loop overhead; for example a*2 multiplies every array element by two.</p><p class="source">答题覆盖点：三个属性；reshape 保持总数；向量化含义</p>
+</article>
+<article id="Q-PY07"><h3>Q-PY07 Explain axis=0 versus axis=1 and paired indexing. 解释数组求和轴及配对索引。</h3><p class="source">Week2-1_Numpy.pdf · PDF pp.16–24,30–42；2025 Q1(c)</p>
+<h4>中文参考答案</h4><p>对二维矩阵，axis=0 将各行归并，得到每列的统计值；axis=1 将各列归并，得到每行的统计值。a[row,col] 在两个整数索引数组形状相同时逐对取元素，例如 row=[0,1]、col=[1,2] 取得 a[0,1] 和 a[1,2]。</p><h4>English model answer</h4><p>For a two-dimensional array, aggregation over axis 0 combines rows and returns one result per column; aggregation over axis 1 combines columns and returns one result per row. Equally shaped integer index arrays in a[row,col] select paired positions, for example a[0,1] and a[1,2].</p><p class="source">答题覆盖点：轴被归并；每列/每行；索引逐对取</p>
+</article>
+<article id="Q-PY08"><h3>Q-PY08 Compare loc and iloc. 区分标签访问与位置访问。</h3><p class="source">Week2-4_Pandas.pdf · PDF pp.10–36；2022 Q1(a)(v)</p>
+<h4>中文参考答案</h4><p>loc 使用行列标签，iloc 使用从0开始的整数位置。二者即使在整数索引表中也不等价。iloc 的切片不含终点；loc 常用标签切片包含终点标签。</p><h4>English model answer</h4><p>loc selects rows and columns by labels, whereas iloc uses zero-based integer positions. They are not interchangeable even when the labels are integers. iloc slicing excludes the stop position, while ordinary loc label slicing includes the stop label.</p><p class="source">答题覆盖点：标签与位置；0开始；切片边界</p>
+</article>
+<article id="Q-PY09"><h3>Q-PY09 Compare NumPy, SciPy, Pandas and Matplotlib. 四种库分别负责什么？</h3><p class="source">Week2-2_Matplot.pdf · PDF pp.3–17；Week2-3_SciPy.pdf · PDF pp.3–22</p>
+<h4>中文参考答案</h4><p>NumPy 提供数值多维数组和向量化运算；SciPy 在此基础上提供优化、积分和信号处理等科学算法；Pandas 提供带标签的表格处理；Matplotlib 用于绘图和可视化。它们可以在同一分析流程中配合。</p><h4>English model answer</h4><p>NumPy provides numerical multidimensional arrays and vectorized operations. SciPy builds on NumPy with algorithms for optimization, integration and signal processing. Pandas handles labelled tabular data. Matplotlib produces plots and visualizations. These libraries can be combined in one workflow.</p><p class="source">答题覆盖点：数组；科学算法；表格；绘图</p>
+</article>
+<h2>人工智能、搜索与专家系统</h2>
+<article id="Q-AI01"><h3>Q-AI01 Explain the relationship between AI, ML and DL. 说明三者关系。</h3><p class="source">Week_3_1_Intro to AI.pdf · PDF pp.3–14；Week 4-1_ Intro to ML.pdf · PDF pp.6–13</p>
+<h4>中文参考答案</h4><p>人工智能是总领域，机器学习是通过数据或经验改进表现的一类人工智能方法，深度学习是使用多层神经网络的一类机器学习方法。规则专家系统说明人工智能不一定需要从数据学习。</p><h4>English model answer</h4><p>AI is the broad field of building intelligent systems. ML is a subset of AI that improves performance from data or experience. DL is a subset of ML using multilayer neural networks to learn representations. A rule-based expert system illustrates that AI does not necessarily require learning from data.</p><p class="source">答题覆盖点：包含关系；各自定义；规则系统反例</p>
+</article>
+<article id="Q-AI02"><h3>Q-AI02 What distinguish informed and uninformed search? 有信息与无信息搜索如何区分？</h3><p class="source">Week_3_1_Intro to AI.pdf · PDF pp.35–44,63–71</p>
+<h4>中文参考答案</h4><p>无信息搜索仅使用问题定义中的状态、动作、目标和实际路径代价，不使用目标方向的启发估计。有信息搜索额外使用 h(n) 估计离目标的剩余代价，例如贪心搜索和 A*。UCS 使用真实累计代价 g(n)，仍属于无信息搜索。</p><h4>English model answer</h4><p>Uninformed search uses only the problem definition, including states, actions, goals and actual path costs. Informed search additionally uses a heuristic estimate h(n) of the remaining cost, as in greedy search and A*. UCS remains uninformed because g(n) is an accumulated actual cost, not a heuristic.</p><p class="source">答题覆盖点：是否使用h；UCS不算启发式；各举例子</p>
+</article>
+<article id="Q-AI03"><h3>Q-AI03 Compare BFS and DFS. 比较广度优先与深度优先。</h3><p class="source">Week_3_1_Intro to AI.pdf · PDF pp.46–61；2025 Q4(b)</p>
+<h4>中文参考答案</h4><p>BFS 使用队列逐层扩展，有限分支下能找到有限深度的解，并在等步长代价时找到最短路径，但内存开销大。DFS 使用栈沿分支深入再回溯，内存较少，但对无限深度或循环不保证完备，也不保证最优。</p><h4>English model answer</h4><p>BFS uses a FIFO queue and expands nodes level by level. With finite branching it finds a finite-depth solution and is optimal when step costs are equal, but it uses substantial memory. DFS uses a stack and follows a branch before backtracking. It uses less memory but may fail on infinite paths or cycles and is not generally optimal.</p><p class="source">答题覆盖点：队列/栈；层序/深入；最优性条件；内存</p>
+</article>
+<article id="Q-AI04"><h3>Q-AI04 Compare A* and uniform-cost search. 比较 A* 与 UCS。</h3><p class="source">Week_3_1_Intro to AI.pdf · PDF pp.51–52,63–74；2024 Q3、2025 Q4</p>
+<h4>中文参考答案</h4><p>UCS 按已发生的代价 g(n) 扩展；A* 按 f(n)=g(n)+h(n) 扩展，加入到目标的启发式估计。在满足适当代价和启发函数条件时二者可找到最小代价解，而合适的 h 能让 A* 少探索无关方向。h=0 时 A* 等价于 UCS。</p><h4>English model answer</h4><p>UCS expands the node with the smallest accumulated cost g(n). A* expands the node with the smallest f(n)=g(n)+h(n), incorporating an estimated remaining cost. Under appropriate cost and heuristic conditions both can find a least-cost solution, while an informative heuristic can reduce exploration. A* becomes UCS when h(n)=0.</p><p class="source">答题覆盖点：g与g+h；h作用；最优性有条件；h=0</p>
+</article>
+<article id="Q-ES01"><h3>Q-ES01 State the purpose, components, three advantages and three limitations of expert systems. 专家系统作用、组成与优缺点。</h3><p class="source">Week_3_2_Expert_System.pdf · PDF pp.3–16,31</p>
+<h4>中文参考答案</h4><p>专家系统在特定领域模拟专家决策。知识库存事实与规则，推理引擎运用规则，界面支持交流。优点包括提供一致建议、保存专家知识、辅助经验不足的用户；局限包括缺少常识与创造性、依赖知识质量、知识获取及维护昂贵，环境变化后需更新。</p><h4>English model answer</h4><p>An expert system supports expert-level decisions in a specific domain. Its knowledge base stores facts and rules, its inference engine applies them, and its interface communicates with users. Advantages include consistent advice, preservation of expertise and support for less experienced users. Limitations include limited common sense, dependence on knowledge quality, and costly knowledge acquisition and maintenance.</p><p class="source">答题覆盖点：目的；三个组成；至少三优三缺</p>
+</article>
+<article id="Q-ES02"><h3>Q-ES02 Distinguish forward and backward chaining. 比较前向与后向链。</h3><p class="source">Week_3_2_Expert_System.pdf · PDF pp.13–15,38–58；2022 Q4(a)</p>
+<h4>中文参考答案</h4><p>前向链是数据驱动的，从已知事实触发规则并产生新事实；后向链是目标驱动的，从待证明结论反查能支持它的规则，再递归证明前提。前者适合从已有数据发现多个结果，后者适合检验特定假设。</p><h4>English model answer</h4><p>Forward chaining is data driven: it starts with known facts and fires rules to derive new facts. Backward chaining is goal driven: it starts with a proposed conclusion and recursively checks the premises of rules that could support it. Forward chaining suits discovering consequences; backward chaining suits testing a specific hypothesis.</p><p class="source">答题覆盖点：起点；方向；数据/目标驱动；适用情况</p>
+</article>
+<article id="Q-ES03"><h3>Q-ES03 Compare shallow and deep expert systems. 比较浅层和深层专家系统。</h3><p class="source">Week_3_2_Expert_System.pdf · PDF p.19；2025 Q4(c)</p>
+<h4>中文参考答案</h4><p>浅层专家系统主要使用经验性的 IF–THEN 规则，通常不显式表示因果机制。深层专家系统加入领域结构和因果模型，结合规则与模型推理，更能解释系统行为并处理表层规则未直接覆盖的情形。这里的深层指知识表示，并非深度神经网络。</p><h4>English model answer</h4><p>Shallow expert systems mainly use surface-level heuristic IF–THEN rules without explicitly representing underlying causal mechanisms. Deep expert systems incorporate structural and causal domain models, combining rule-based and model-based reasoning to explain behaviour and reason beyond directly listed surface rules. Here, deep refers to knowledge representation, not deep neural networks.</p><p class="source">答题覆盖点：经验/因果；规则/模型结合；不是DL</p>
+</article>
+<article id="Q-ES04"><h3>Q-ES04 Describe how an expert system is built and handles uncertain knowledge. 说明专家系统构建及不确定知识。</h3><p class="source">Week_3_2_Expert_System.pdf · PDF pp.8,21–31,38–58</p>
+<h4>中文参考答案</h4><p>从专家处获取事实与经验，将其表示为规则和领域知识，结合推理引擎与用户界面形成原型，再由专家验证并迭代更新。不确定证据可通过课件MYCIN例子中的确定性因子等机制表示支持强度。系统结论依赖知识与规则质量，需持续维护和明确适用范围。</p><h4>English model answer</h4><p>Acquire facts and heuristics from domain experts, encode them as rules and domain knowledge, and build a prototype with an inference engine and interface. Validate it with experts and iteratively refine it. Uncertainty can be represented using support measures such as the certainty factors illustrated by MYCIN. Conclusions depend on knowledge quality, so validation, maintenance and domain limits are essential.</p><p class="source">答题覆盖点：获取/表示；原型与验证；不确定性；维护</p>
+</article>
+<h2>监督学习、贝叶斯与模型评估</h2>
+<article id="Q-ML01"><h3>Q-ML01 Compare supervised, unsupervised and reinforcement learning with examples. 比较三种学习。</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.22–36；2025 Q3(a),Q4(d)</p>
+<h4>中文参考答案</h4><p>监督学习从带标签样本学习输入到目标的映射，例如缺陷分类或房价回归。无监督学习在无目标标签的数据中发现结构，例如顾客聚类。强化学习通过行动与环境交互，根据奖励学习策略，目标是提高累积回报，例如机器人导航。</p><h4>English model answer</h4><p>Supervised learning learns an input-to-target mapping from labelled examples, such as defect classification or house-price regression. Unsupervised learning discovers structure without target labels, such as customer clustering. Reinforcement learning learns a policy through actions and environmental rewards to maximize cumulative return, such as robot navigation.</p><p class="source">答题覆盖点：标签；任务目标；每类一个例子；强化学习累积奖励</p>
+</article>
+<article id="Q-ML02"><h3>Q-ML02 Why does 80% versus 70% on different test samples not prove one classifier is better? 不同样本上的准确率如何比较？</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.14–21；2024 Q3(d),Q4(a)；2022 Q3(a)</p>
+<h4>中文参考答案</h4><p>两个独立测试样本可能难度和类别分布不同，100个样本的结果也有抽样误差，因此不能仅凭0.8与0.7就断定总体优劣。应在相同、有代表性且未用于调参的测试集上比较，或使用相同交叉验证划分，并报告差异的不确定性。</p><h4>English model answer</h4><p>Different test samples may differ in difficulty and class distribution, and estimates from 100 observations have sampling uncertainty. Thus 0.8 versus 0.7 alone does not establish general superiority. Compare both models on the same representative held-out test data or identical cross-validation splits, and assess uncertainty in the performance difference.</p><p class="source">答题覆盖点：样本不同；抽样误差；同一测试/同折；避免测试集调参</p>
+</article>
+<article id="Q-ML03"><h3>Q-ML03 Compare linear and logistic regression. 比较线性与逻辑回归。</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.37–75</p>
+<h4>中文参考答案</h4><p>线性回归通常预测连续数值，用线性函数拟合目标。逻辑回归通常用于分类，将线性得分经 sigmoid 变成概率，并用阈值决定类别。逻辑回归虽叫回归，但输出任务常是分类。</p><h4>English model answer</h4><p>Linear regression usually predicts a continuous value using a linear function. Logistic regression usually performs classification by applying a sigmoid to a linear score to estimate a probability, followed by a decision threshold. Despite its name, logistic regression is commonly a classifier.</p><p class="source">答题覆盖点：连续值/类别；sigmoid；概率与阈值</p>
+</article>
+<article id="Q-ML04"><h3>Q-ML04 Define accuracy, precision, recall and F1 using a confusion matrix. 用矩阵解释四个指标。</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.71–75；2022 Q4(c)、2024 Q5(c)</p>
+<h4>中文参考答案</h4><p>以真实为行为预测为列，矩阵为 [[TP,FN],[FP,TN]]。准确率衡量总体正确比例；精确率衡量预测正类中真实正类的比例；召回率衡量真实正类被检出的比例；F1是精确率与召回率的调和平均。类别不平衡时应结合精确率、召回率和具体代价，不能只看准确率。</p><h4>English model answer</h4><p>Using actual classes as rows and predicted classes as columns, the matrix is [[TP,FN],[FP,TN]]. Accuracy=(TP+TN)/N measures overall correctness. Precision=TP/(TP+FP) measures the reliability of positive predictions. Recall=TP/(TP+FN) measures positive-case coverage. F1=2PR/(P+R) is their harmonic mean. Accuracy alone can mislead on imbalanced data.</p><p class="source">答题覆盖点：四公式；正类定义；矩阵标签；不平衡问题</p>
+</article>
+<article id="Q-ML05"><h3>Q-ML05 Why use a random forest instead of a single decision tree? 为什么使用随机森林？</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.76–85,108–116</p>
+<h4>中文参考答案</h4><p>单棵树易对训练样本过拟合，预测方差可能较大。随机森林在重采样数据和随机特征子集上训练多棵树，再投票或平均，可降低相关性与方差并改善泛化，但通常更费计算、解释性较弱，也不保证在所有数据上最好。</p><h4>English model answer</h4><p>A single decision tree can overfit and have high variance. A random forest trains multiple trees using resampled observations and random feature subsets, then aggregates their votes or predictions. This can reduce correlation and variance and improve generalization, at the cost of additional computation and reduced interpretability.</p><p class="source">答题覆盖点：单树过拟合；多树随机性；聚合；取舍</p>
+</article>
+<article id="Q-ML06"><h3>Q-ML06 Explain the base-rate effect in a positive diagnostic test. 为什么阳性不等于95%患病？</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.86–95；三套期末均有相关计算</p>
+<h4>中文参考答案</h4><p>阳性后的患病概率还依赖患病率。阳性来源包含患病者的真阳性和健康者的假阳性。当患病率很低时，健康人数巨大，假阳性可能多于真阳性。因此应按 P(D|+)=P(+|D)P(D)/[P(+|D)P(D)+P(+|非D)P(非D)] 计算。</p><h4>English model answer</h4><p>The probability of disease after a positive result depends on the base rate as well as test performance. Positive results include both true positives and false positives. When disease is rare, the large healthy population can produce many false positives. Bayes’ theorem therefore combines sensitivity, false-positive rate and prevalence rather than equating P(D|+) with P(+|D).</p><p class="source">答题覆盖点：条件不能倒置；两类阳性；先验作用；分母全概率</p>
+</article>
+<article id="Q-ML07"><h3>Q-ML07 Explain naive Bayes and its Gaussian, Multinomial and Bernoulli variants. 解释朴素贝叶斯及三种变体。</h3><p class="source">Week 4-1_ Intro to ML.pdf · PDF pp.87–107；2024 Q4(b)、2022 Q3(c)</p>
+<h4>中文参考答案</h4><p>朴素贝叶斯用贝叶斯定理分类，假设给定类别时各特征条件独立，因此将类先验与各特征的条件似然相乘并比较。高斯型常处理连续特征，多项式型常处理词频等计数，伯努利型处理是否出现等二元特征。</p><h4>English model answer</h4><p>Naive Bayes applies Bayes’ theorem with conditional independence of features given the class. It compares class priors multiplied by the class-conditional feature likelihoods. Gaussian NB commonly models continuous features, Multinomial NB models nonnegative counts such as word frequencies, and Bernoulli NB models binary presence-or-absence features.</p><p class="source">答题覆盖点：公式与假设；三种数据类型；先验不能漏</p>
+</article>
+<h2>聚类与关联规则</h2>
+<article id="Q-CL01"><h3>Q-CL01 What makes a good clustering result and why does distance matter? 聚类质量如何判断？</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.3–16</p>
+<h4>中文参考答案</h4><p>好的聚类通常具有高簇内相似度和低簇间相似度。距离决定如何衡量相似，进而影响簇的形状和成员。欧氏距离比较绝对位置，余弦相似度比较方向；不同量纲可能支配距离，因此需按问题合理选择表示、度量和缩放。</p><h4>English model answer</h4><p>Good clustering typically has high within-cluster similarity and low between-cluster similarity. The distance measure determines what counts as similar and affects cluster shape and membership. Euclidean distance reflects absolute separation, whereas cosine similarity emphasizes direction. Feature scales must be considered because large-scale features can dominate distance.</p><p class="source">答题覆盖点：簇内/簇间；距离影响结果；尺度</p>
+</article>
+<article id="Q-CL02"><h3>Q-CL02 Describe K-means and its limitations. 说明K均值步骤与局限。</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.17–34；2022 Q4(b)、2024 Q5(a)</p>
+<h4>中文参考答案</h4><p>先选K个初始中心，将每个样本分给最近中心，再将每簇中心更新为成员均值，重复至收敛或达到上限。它最小化簇内平方距离和，简单高效；但需要预先指定K，并对初始化、异常值和尺度敏感，不适合所有形状和密度的簇。</p><h4>English model answer</h4><p>Choose K initial centroids, assign each observation to its nearest centroid, and update each centroid to the mean of its assigned observations. Repeat until convergence or an iteration limit. K-means minimizes within-cluster squared distances and is simple and efficient, but requires K and is sensitive to initialization, outliers, scaling and cluster geometry.</p><p class="source">答题覆盖点：初始化；分配；更新均值；重复；局限</p>
+</article>
+<article id="Q-CL03"><h3>Q-CL03 Explain hierarchical clustering with advantages and disadvantages. 解释层次聚类优缺点。</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.44–91；2024 Q5(b)、2025 Q3(c)</p>
+<h4>中文参考答案</h4><p>凝聚式层次聚类从单点簇开始，按指定簇间距离反复合并最近两簇，生成树状图。优点是展示嵌套结构，可之后通过切树选择簇数；缺点是计算和内存开销较大、对距离与连接方式敏感、已做的合并通常不可逆。</p><h4>English model answer</h4><p>Agglomerative hierarchical clustering starts with singleton clusters and repeatedly merges the closest pair under a chosen linkage criterion, producing a dendrogram. It reveals nested structure and allows the number of clusters to be chosen later by cutting the tree. Limitations include computational and memory costs, sensitivity to distance and linkage, and generally irreversible merges.</p><p class="source">答题覆盖点：逐次合并；树状图；无需开始定K；成本/不可逆</p>
+</article>
+<article id="Q-CL04"><h3>Q-CL04 Compare centroid-, density- and model-based clustering. 比较三种聚类思路。</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.11,92–93</p>
+<h4>中文参考答案</h4><p>中心型方法按离中心的距离分组，例如K均值；密度型方法连接高密度区域并隔开稀疏区域，适合不规则形状但受密度差异影响；模型型方法假设若干概率分布并估计它们的参数，可给出软分配，但依赖模型假设。</p><h4>English model answer</h4><p>Centroid-based methods group points by distance to representative centres, as in K-means. Density-based methods connect dense regions separated by sparse areas and can capture irregular shapes, but varying densities are challenging. Model-based methods estimate a mixture of probability distributions and can provide soft assignments, subject to distributional assumptions.</p><p class="source">答题覆盖点：按中心；按密度；按概率模型</p>
+</article>
+<article id="Q-CL05"><h3>Q-CL05 Define support, confidence and lift. 定义并解释三个关联规则指标。</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.94–103</p>
+<h4>中文参考答案</h4><p>规则X→Y的支持度为同时含X与Y的交易比例；置信度为含X的交易中也含Y的比例；提升度为置信度除以Y本身的支持度，衡量相对独立基准的共现增强。置信度有方向性，关联不等于因果。</p><h4>English model answer</h4><p>For X→Y, support is the fraction of transactions containing both X and Y. Confidence is the fraction containing Y among those containing X. Lift is confidence divided by the support of Y, measuring co-occurrence relative to independence. Confidence is directional, and association does not establish causation.</p><p class="source">答题覆盖点：三公式；方向性；独立基准；不等于因果</p>
+</article>
+<article id="Q-CL06"><h3>Q-CL06 Explain the Apriori principle and algorithm. 解释先验性质及算法步骤。</h3><p class="source">Week 6-1_Unsupervised Learning.pdf · PDF pp.104–127</p>
+<h4>中文参考答案</h4><p>频繁项集的所有子集也必须频繁，因此候选项集只要含不频繁子集就能被剪枝。算法由频繁单项开始，迭代连接、剪枝并统计支持度来找更大频繁项集，再生成规则并用最小置信度筛选。</p><h4>English model answer</h4><p>Every subset of a frequent itemset must also be frequent. Therefore a candidate containing an infrequent subset can be pruned. Apriori starts with frequent single items, repeatedly joins and prunes candidates and counts support to find larger frequent itemsets. It then generates rules and filters them using minimum confidence.</p><p class="source">答题覆盖点：子集性质；连接/剪枝/计数；先项集后规则</p>
+</article>
+<h2>控制系统：建模、PID 与稳定性</h2>
+<article id="Q-CT01"><h3>Q-CT01 Compare open-loop and closed-loop control with an example. 比较开环闭环。</h3><p class="source">Week 10-1-control.pdf · PDF pp.11–18</p>
+<h4>中文参考答案</h4><p>开环控制不根据实际输出修正动作，例如仅按定时器加热；结构简单、便宜，但扰动或对象变化会产生误差。闭环将测得输出与设定值比较，根据误差修正，例如恒温器；可改善扰动抑制与精度，但增加成本且可能出现稳定性问题。</p><h4>English model answer</h4><p>Open-loop control does not correct its action using the measured output, as in timer-based heating. It is simple and inexpensive but sensitive to disturbances and plant changes. Closed-loop control compares feedback with a reference and acts on the error, as in a thermostat. It can improve accuracy and disturbance rejection, but adds complexity and may create stability problems.</p><p class="source">答题覆盖点：是否反馈；例子；优缺点；不保证稳定</p>
+</article>
+<article id="Q-CT02"><h3>Q-CT02 Compare deterministic and stochastic control systems, including sketches. 比较确定与随机系统并说明配图。</h3><p class="source">Week 10-1-control.pdf · PDF pp.19–23；2022 Q2(c)、2025 Q2(a)</p>
+<h4>中文参考答案</h4><p>确定性系统在相同输入、初始条件和参数下产生相同输出；随机系统包含随机因素，同样条件的输出可能随试次变化。图中确定系统画重合轨迹，随机系统画多个波动轨迹及均值。随机系统需用概率分布、均值或方差等描述。</p><h4>English model answer</h4><p>A deterministic system produces the same output for the same input, initial conditions and parameters. A stochastic system includes random influences, so repeated trials may produce different trajectories. Sketch overlapping repeated trajectories for the deterministic case, and several fluctuating trajectories with a mean for the stochastic case. Describe the latter using distributions or statistical moments.</p><p class="source">答题覆盖点：相同条件；随机影响；图示；统计描述</p>
+</article>
+<article id="Q-CT03"><h3>Q-CT03 Derive a state-space model for a mass–spring–damper system. 推导质量弹簧阻尼模型。</h3><p class="source">Week 10-1-control.pdf · PDF pp.25–31,47–49；2025 Q2(d)</p>
+<h4>中文参考答案</h4><p>由力平衡得 m q″+b q′+kq=F。令 x1=q，x2=q′，则 x1′=x2，x2′=−k/m·x1−b/m·x2+F/m。矩阵 A=[[0,1],[-k/m,-b/m]]，B=[[0],[1/m]]；若输出位移，C=[1,0]，D=0。</p><h4>English model answer</h4><p>Newton’s law gives m q″+b q′+kq=F. Choose x1=q and x2=q′. Then x1′=x2 and x2′=−(k/m)x1−(b/m)x2+F/m. Thus A=[[0,1],[-k/m,-b/m]], B=[[0],[1/m]], C=[1,0] and D=0 for displacement output.</p><p class="source">答题覆盖点：物理方程；状态定义；A/B；C取决于输出</p>
+</article>
+<article id="Q-CT04"><h3>Q-CT04 Use forward Euler to discretize y′=ay+bu. 用前向欧拉离散化。</h3><p class="source">Week 10-1-control.pdf · PDF pp.30–31</p>
+<h4>中文参考答案</h4><p>以步长h近似 y′≈[y(k+1)−y(k)]/h，并在当前时刻计算ay+bu，得 y(k+1)=(1+ha)y(k)+hb u(k)。该方法简单，但步长影响误差和数值稳定性，连续稳定不保证任意步长的离散模型稳定。</p><h4>English model answer</h4><p>Approximate y′ at the current step by [y(k+1)−y(k)]/h. Evaluating ay+bu at step k gives y(k+1)=(1+ha)y(k)+hb u(k). Forward Euler is simple, but its accuracy and numerical stability depend on the step size; continuous-time stability does not guarantee stability for every discrete step size.</p><p class="source">答题覆盖点：差商；更新式；步长影响</p>
+</article>
+<article id="Q-CT05"><h3>Q-CT05 Define a transfer function and derive it from a differential equation. 定义并推导传递函数。</h3><p class="source">Week 10-1-control.pdf · PDF pp.32–41；2024 Q2(b)</p>
+<h4>中文参考答案</h4><p>传递函数是线性时不变系统在零初始条件下，输出拉普拉斯变换与输入拉普拉斯变换之比。将微分方程变换到s域，零初始时用s的幂替换导数，整理Y与U的系数并求Y/U。它描述输入输出动态，不包含非零初始状态引起的额外响应。</p><h4>English model answer</h4><p>For a linear time-invariant system, the transfer function is the ratio Y(s)/U(s) under zero initial conditions. Apply the Laplace transform to the differential equation, replace derivatives with powers of s under those conditions, collect the coefficients of Y and U, and form their ratio. Responses due to nonzero initial conditions are treated separately.</p><p class="source">答题覆盖点：LTI；零初始；变换整理；输入输出比</p>
+</article>
+<article id="Q-CT06"><h3>Q-CT06 Compare state-space and transfer-function representations. 比较状态空间与传递函数。</h3><p class="source">Week 10-1-control.pdf · PDF pp.42–50；2024 Q2(a)</p>
+<h4>中文参考答案</h4><p>传递函数在零初始条件下描述s域输入输出关系；状态空间用一阶方程描述内部状态及输出，可直接纳入初始状态并方便处理多输入多输出。同一系统可有不同状态坐标表示，零初始下G=C(sI−A)⁻¹B+D将两者联系起来。</p><h4>English model answer</h4><p>A transfer function describes the s-domain input–output relationship under zero initial conditions. State space describes internal states and outputs using first-order equations, directly accommodates initial states and handles multiple inputs and outputs conveniently. Different state coordinates may represent the same system. Under zero initial conditions, G=C(sI−A)⁻¹B+D relates the two descriptions.</p><p class="source">答题覆盖点：内部/外部关系；初始条件；MIMO；转换式</p>
+</article>
+<article id="Q-CT07"><h3>Q-CT07 What is PID and what are the design tips? 什么是PID，如何设计？</h3><p class="source">Week 10-1-control.pdf · PDF pp.51–71；2024 Q2(d)、2025 Q2(c)</p>
+<h4>中文参考答案</h4><p>PID将当前误差、误差积分和误差变化率加权组合。先检查开环响应，加入P改善上升时间，按需要加入D减小超调、增加阻尼，再加入I消除稳态偏差，最后协调调节三种增益。增益过大会引起振荡或失稳，D还会放大噪声。保持满足性能要求的最简单控制器。</p><h4>English model answer</h4><p>A PID controller combines proportional, integral and derivative actions: u=Kp e+Ki∫e dt+Kd de/dt. First inspect the open-loop response. Use P to improve rise time, D where needed to improve damping and overshoot, and I to remove steady-state offset. Tune the gains together and check stability. Excessive gains can cause oscillation, and derivative action amplifies noise. Use the simplest adequate controller.</p><p class="source">答题覆盖点：PID公式；P/I/D作用；课件设计顺序；取舍与稳定性</p>
+</article>
+<article id="Q-CT08"><h3>Q-CT08 Define zeros, poles, order, proper and improper transfer functions. 定义极零点、阶数及正则性。</h3><p class="source">Week 10-1-control.pdf · PDF pp.73–80；2022 Q2(c)、2025 Q2(b)</p>
+<h4>中文参考答案</h4><p>零点是分子多项式的根，极点是分母多项式的根，先检查公因子消去；传递函数阶数是约分后分母次数。标准定义：分子次数不超过分母为proper，小于为strictly proper，大于为improper。课件p.73将小于的情形直接称proper，作答应注明使用的定义。</p><h4>English model answer</h4><p>Zeros are roots of the numerator and poles are roots of the denominator after relevant common-factor cancellation. The transfer-function order is the degree of the reduced denominator. In standard terminology, proper means numerator degree no greater than denominator degree; strictly proper means strictly smaller; improper means greater. The slide uses proper for the strictly smaller case.</p><p class="source">答题覆盖点：根；阶数；次数比较；课件用语差异</p>
+</article>
+<article id="Q-CT09"><h3>Q-CT09 Explain stability using poles and distinguish it from BIBO stability. 根据极点说明稳定性并区分BIBO。</h3><p class="source">Week 10-1-control.pdf · PDF pp.77–87；2024 Q2(c)、2025 Q2(b)</p>
+<h4>中文参考答案</h4><p>所有极点在左半平面时模态衰减；右半平面有极点则不稳定；只有简单虚轴极点而其余在左半平面时，课件称临界稳定，其零输入响应可能有界但不衰减。BIBO要求所有有界输入对应有界输出，故传递函数存在未消去的虚轴极点时不满足BIBO。单位阶跃与冲激响应需分别计算。</p><h4>English model answer</h4><p>Strictly left-half-plane poles give decaying modes; a right-half-plane pole indicates instability. Simple imaginary-axis poles with the remaining poles strictly left can give bounded, non-decaying zero-input modes, called marginal stability in the slides. BIBO stability instead requires bounded output for every bounded input; an uncancelled imaginary-axis pole fails this requirement. Step and impulse responses must be distinguished.</p><p class="source">答题覆盖点：三类极点；简单虚轴条件；BIBO所有有界输入；2025临界不等于BIBO</p>
+</article>
+<h2>深度学习与反向传播</h2>
+<article id="Q-DL01"><h3>Q-DL01 Why are nonlinear activation functions needed? 为什么需要非线性激活？</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.3–12；2025 Q5(a)</p>
+<h4>中文参考答案</h4><p>若各层只有线性变换，多层组合仍相当于一个线性变换，无法仅靠加深网络学习复杂非线性边界。非线性激活使网络能表示更复杂的输入输出关系。权重和偏置通过训练学习，激活函数则规定每层得分如何变为输出。</p><h4>English model answer</h4><p>A composition of linear transformations is still linear, so stacking linear layers alone cannot represent complex nonlinear decision boundaries. Nonlinear activations allow the network to model more complex relationships. Weights and biases are learned during training, while the activation specifies how a neuron transforms its pre-activation score.</p><p class="source">答题覆盖点：线性复合仍线性；非线性表达；z与a</p>
+</article>
+<article id="Q-DL02"><h3>Q-DL02 How should activation and loss match the prediction task? 激活与损失如何配对？</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.11–17,34–36</p>
+<h4>中文参考答案</h4><p>二分类常用sigmoid和二元交叉熵；互斥多分类常用softmax和类别交叉熵；无范围限制的数值回归常用线性输出与MSE。实际题目若指定激活和损失，必须按题目求导。例如线性输出配½(y−z)²时，输出层误差是z−y，不需乘sigmoid导数。</p><h4>English model answer</h4><p>Binary classification commonly uses sigmoid with binary cross-entropy; mutually exclusive multiclass classification uses softmax with categorical cross-entropy; unrestricted numerical regression commonly uses a linear output with MSE. Always follow the specified architecture and loss. For a linear output and ½(y−z)², the output derivative is z−y, with no sigmoid derivative factor.</p><p class="source">答题覆盖点：三任务配对；题目优先；线性MSE导数</p>
+</article>
+<article id="Q-DL03"><h3>Q-DL03 Explain backpropagation and gradient descent. 解释反向传播与梯度下降。</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.15–19；2025 Q5(b)</p>
+<h4>中文参考答案</h4><p>前向传播计算各层得分、激活、预测和损失；反向传播从损失出发用链式法则计算各参数梯度；梯度下降再按参数新值=旧值−学习率×梯度更新。应先用旧参数完成整组梯度再更新，并按题目实际激活和损失求导。</p><h4>English model answer</h4><p>Forward propagation computes layer scores, activations, predictions and loss. Backpropagation applies the chain rule from the loss backwards to obtain parameter gradients. Gradient descent updates each parameter using θnew=θold−η∂L/∂θ. Compute the gradients using the same old parameter values before updating, and differentiate the activation and loss actually specified.</p><p class="source">答题覆盖点：前向；反向链式；梯度下降；同时更新</p>
+</article>
+<article id="Q-DL04"><h3>Q-DL04 How can vanishing or exploding gradients be addressed? 如何缓解梯度消失与爆炸？</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.34–43</p>
+<h4>中文参考答案</h4><p>可结合适合的激活函数、Xavier/He初始化与归一化来改善梯度传播；梯度裁剪可限制爆炸。还应合理选学习率和优化器，监测训练损失与梯度。不同措施解决的问题不同，不能把裁剪说成恢复消失梯度的通用方法。</p><h4>English model answer</h4><p>Appropriate activations, Xavier/He initialization and normalization can improve gradient propagation. Gradient clipping can limit exploding gradients. A suitable learning rate and optimizer are also important, and training loss and gradients should be monitored. Clipping limits large gradients; it does not generally restore vanishing gradients.</p><p class="source">答题覆盖点：消失/爆炸；对应措施；学习率</p>
+</article>
+<article id="Q-DL05"><h3>Q-DL05 State methods for reducing neural-network overfitting and how they work. 说明神经网络防过拟合方法。</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.33,44,55</p>
+<h4>中文参考答案</h4><p>L1/L2惩罚限制模型复杂度；Dropout在训练时随机屏蔽单元，减少共同适应；早停根据验证集停止，避免继续拟合训练噪声；数据增强通过保持标签语义的变化增加有效训练多样性。最终效果需用独立数据检验。</p><h4>English model answer</h4><p>L1/L2 penalties constrain model complexity. Dropout randomly suppresses units during training to reduce co-adaptation. Early stopping uses validation performance to stop before further fitting training noise. Label-preserving data augmentation increases effective training diversity. Generalization must still be checked on independent data.</p><p class="source">答题覆盖点：四方法；如何起作用；验证而非测试</p>
+</article>
+<article id="Q-DL06"><h3>Q-DL06 Compare fully connected networks and CNNs. 比较全连接与卷积网络。</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.45–56；2025 Q5(a)</p>
+<h4>中文参考答案</h4><p>全连接层将当前层每个神经元与前层所有输入连接，图像常需展平。CNN使用局部感受野和在各位置共享的卷积核，保留空间结构并减少参数，适合图像特征提取；池化可降采样。全连接层较通用，但直接处理大图像时参数较多。配图画全连接的密集连线，以及同一小卷积核在图像上滑动。</p><h4>English model answer</h4><p>A fully connected layer links every neuron to every input from the previous layer, often after flattening an image. A CNN uses local receptive fields and convolutional filters shared across spatial positions, preserving spatial structure and reducing parameters. Pooling can downsample feature maps. Dense layers are general purpose but can be parameter intensive for large images. Sketch dense all-to-all connections versus a shared sliding local filter.</p><p class="source">答题覆盖点：全连接；局部连接；共享参数；空间结构；配图</p>
+</article>
+<article id="Q-DL07"><h3>Q-DL07 How do you calculate convolution output size and trainable parameters? 如何计算卷积输出和参数量？</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.47–53</p>
+<h4>中文参考答案</h4><p>分别对高宽计算 floor((W−F+2P)/S)+1；输出通道数为核数K。若含偏置，参数量=(F²Cin+1)K。参数共享意味着每个核只存一组权重，不随输出空间位置重复计数。例如27×27×3输入、3×3核、P1、S2、16核得14×14×16，参数448。</p><h4>English model answer</h4><p>For each spatial axis, compute floor((W−F+2P)/S)+1. The output channel count equals the number of filters K. Including one bias per filter, the parameter count is (F²Cin+1)K. Shared weights are counted once per filter, not once per output position. A 27×27×3 input with 3×3 filters, P=1, S=2 and K=16 yields 14×14×16 and 448 parameters.</p><p class="source">答题覆盖点：输出公式；通道；共享；含偏置</p>
+</article>
+<article id="Q-DL08"><h3>Q-DL08 Compare CNN, RNN and LSTM and explain a time-series application. 比较网络并说明时间序列应用。</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.59–67</p>
+<h4>中文参考答案</h4><p>CNN通过局部卷积和共享权重提取空间模式；RNN将隐藏状态沿时间传递以处理序列；LSTM加入门控记忆以改善普通RNN的长期依赖困难。例如用过去56天乘客量预测未来一天或两周，训练评估应按时间划分以避免未来信息泄漏。</p><h4>English model answer</h4><p>CNNs extract local spatial patterns with shared filters. RNNs pass hidden states across time to process sequences. LSTMs add gated memory to address difficulties in learning long-term dependencies. For example, the previous 56 days of ridership can predict the next day or two weeks, using chronological train–validation–test splits to avoid future leakage.</p><p class="source">答题覆盖点：空间/序列；LSTM门控；预测例子；时间划分</p>
+</article>
+<article id="Q-DL09"><h3>Q-DL09 Describe a neural-network training workflow in Keras. 说明训练代码流程。</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.20–33,54,63–67</p>
+<h4>中文参考答案</h4><p>准备数据并划分训练验证测试集，定义模型及输入输出形状，compile指定优化器和损失，fit训练并监测验证表现，流程确定后evaluate测试，predict生成预测并保存模型。分类或回归的输出激活、标签编码与损失函数必须匹配。</p><h4>English model answer</h4><p>Prepare and split the data, define the model and its input/output shapes, compile it with an optimizer and a suitable loss, and fit it while monitoring validation performance. After model selection, evaluate on held-out test data, predict new outputs and save the model. Output activation, label encoding and loss must match the task.</p><p class="source">答题覆盖点：数据；建模；compile/fit；evaluate/predict；任务匹配</p>
+</article>
+<article id="Q-DL10"><h3>Q-DL10 Distinguish image classification, object detection and segmentation. 区分图像分类、检测和分割。</h3><p class="source">Week-9-1 -Intro to Deep Learning.pdf · PDF pp.57–58</p>
+<h4>中文参考答案</h4><p>分类预测整张图的类别；检测预测物体类别及位置，常用边界框；分割预测像素所属区域或类别。三者输出粒度依次更细。课件中的YOLO是检测模型例子；全卷积网络中的FCN不能与题目所说全连接网络FCN混淆。</p><h4>English model answer</h4><p>Image classification predicts labels for an entire image. Object detection predicts object classes and locations, commonly as bounding boxes. Segmentation assigns regions or class labels at pixel level. These tasks differ in output granularity. YOLO is an example of an object detector. The acronym FCN for fully convolutional networks must be distinguished from fully connected networks in the exam question.</p><p class="source">答题覆盖点：图级；框级；像素级；缩写依语境</p>
+</article>
+<h2>往年补充与课件边界</h2>
+<article id="Q-EX01"><h3>Q-EX01 What is IoT and its three-layer architecture? 什么是物联网及其三层结构？</h3><p class="source">About_IDAT7215.pdf · PDF pp.5–7；2022 Q1(b)、2024 Q4(d)；未找到本学期对应详细讲义</p>
+<h4>中文参考答案</h4><p>物联网使可感知或执行的物理对象通过网络连接并交换数据。感知层负责采集或执行，例如温度传感器；网络层负责连接和数据传输；应用层利用数据提供监测、控制等服务。此题来自2024往年卷，当前本地仅总纲提及IoT，属于历史题补充。</p><h4>English model answer</h4><p>The Internet of Things connects sensing or actuating physical objects through networks to exchange and use data. The perception layer senses or acts, for example through temperature sensors. The network layer provides connectivity and data transport. The application layer delivers services such as monitoring and control. This is a historical-paper supplement; detailed current slides were not located.</p><p class="source">答题覆盖点：IoT定义；三层名称与职责；来源边界</p>
+</article>
+</html>
